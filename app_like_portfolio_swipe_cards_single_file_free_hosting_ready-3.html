@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio — App UI Style</title>
+  <meta name="description" content="Portofolio satu halaman bergaya aplikasi, kartu besar dengan slider horizontal dan panel detail." />
+  <meta name="color-scheme" content="dark light">
+  <style>
+    /* ===== THEME ===== */
+    :root{
+      --bg:#0c0e13; --panel:#0f1219; --card:#111520; --text:#eef2f7; --muted:#9aa4b6; --line:#1c2433;
+      --pill:#1e2635; --ring:#7c5cff66; --acc:#7c5cff; --success:#22c55e; --danger:#ef4444;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    :root.light{
+      --bg:#f6f7fb; --panel:#ffffff; --card:#ffffff; --text:#0f172a; --muted:#4b5568; --line:#e5e7ef;
+      --pill:#eef1f7; --ring:#6b4eff33; --acc:#6b4eff; --shadow:0 20px 50px rgba(17,24,39,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;scroll-behavior:smooth}
+    body{font:15.5px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ===== GRID BACKGROUND (seperti referensi) ===== */
+    .grid-bg{position:fixed; inset:0; background:
+      linear-gradient(180deg, rgba(255,255,255,.06) 0%, transparent 40%),
+      radial-gradient(800px 300px at 80% 0%, rgba(255,255,255,.16), transparent 50%),
+      repeating-linear-gradient(90deg, transparent 0, transparent 47px, var(--line) 48px, var(--line) 49px),
+      repeating-linear-gradient(0deg, transparent 0, transparent 47px, var(--line) 48px, var(--line) 49px);
+      pointer-events:none; z-index:0}
+
+    /* ===== NAV BAR ===== */
+    header{position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(10px); background:color-mix(in oklab, var(--bg) 86%, transparent); border-bottom:1px solid var(--line)}
+    .wrap{width:min(1280px, 92%); margin-inline:auto}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .left, .right{display:flex; gap:14px; align-items:center}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; background:var(--pill); border:1px solid var(--line); border-radius:999px}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu .dd{display:inline-flex; align-items:center; gap:6px; opacity:.9}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--acc); color:#fff; border:none; cursor:pointer; font-weight:700; box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;color:var(--text); border:1px solid var(--line); box-shadow:none}
+    .avatar{width:30px; height:30px; border-radius:999px; background:linear-gradient(135deg,#ccc,#777)}
+
+    /* ===== HERO STRIP ===== */
+    .hero{padding:18px 0 6px; display:flex; align-items:center; justify-content:space-between}
+    .hero h1{font-size:clamp(22px,2.2vw,28px); margin:0; font-weight:700}
+    .muted{color:var(--muted)}
+
+    /* ===== SLIDER ===== */
+    .hscroll{position:relative; margin-top:8px}
+    .scroller{overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none}
+    .scroller::-webkit-scrollbar{display:none}
+    .track{display:grid; grid-auto-flow:column; grid-auto-columns:min(82vw, 420px); gap:22px; padding:16px 0 32px}
+
+    .card{scroll-snap-align:center; position:relative; background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:14px; display:flex; flex-direction:column; min-height:520px}
+    .card.large{grid-auto-columns:min(64vw, 520px)}
+    .thumb{position:relative; border-radius:20px; overflow:hidden; aspect-ratio: 4/5; background:#151b28}
+    .thumb img{width:100%; height:100%; object-fit:cover}
+
+    .badge{position:absolute; top:12px; left:12px; padding:6px 10px; border-radius:999px; background:var(--pill); border:1px solid var(--line); font-size:12px}
+    .pill{padding:6px 10px; border-radius:999px; background:var(--pill); border:1px solid var(--line); font-size:12px}
+
+    .meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+    .meta h3{margin:0; font-size:22px; letter-spacing:.2px}
+    .meta p{margin:0; color:var(--muted)}
+    .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .tag{font-size:12px; padding:6px 8px; border:1px dashed var(--line); color:var(--muted); border-radius:999px}
+    .cta{margin-top:auto; display:flex; gap:10px}
+
+    /* ===== DISCUSSION CARD STYLE (kartu kiri) ===== */
+    .discussion{display:flex; flex-direction:column; gap:16px; justify-content:flex-end; padding:20px}
+    .discussion .title{font-size:28px; font-weight:700}
+
+    /* ===== LIGHT LEAK ===== */
+    .light-leak{position:absolute; top:-10%; right:-10%; width:45vw; height:45vw; pointer-events:none; background:radial-gradient(closest-side, rgba(255,255,255,.28), transparent 60%); filter:blur(30px); mix-blend-mode:screen; opacity:.6}
+
+    /* ===== DRAWER (DETAIL) ===== */
+    .overlay{position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .25s; z-index:60}
+    .overlay.show{opacity:1; pointer-events:auto}
+    .drawer{position:fixed; inset:0 0 0 auto; width:min(920px,100%); background:var(--panel); border-left:1px solid var(--line); transform:translateX(102%); transition:transform .35s cubic-bezier(.22,.61,.36,1); z-index:70; display:flex; flex-direction:column}
+    .drawer.open{transform:none}
+    .drawer header{position:sticky; top:0; background:color-mix(in oklab, var(--panel) 90%, transparent); padding:16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between}
+    .drawer main{padding:18px 18px 40px; overflow:auto}
+
+    /* ===== ARROWS ===== */
+    .arrows{display:flex; gap:10px}
+    .arrow{width:38px; height:38px; border-radius:999px; display:grid; place-items:center; border:1px solid var(--line); background:var(--pill); cursor:pointer}
+
+    footer{padding:30px 0 40px; color:var(--muted); text-align:center}
+
+    @media (max-width:740px){
+      .track{grid-auto-columns:86vw}
+      .card{min-height:480px}
+      .discussion .title{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="light-leak" aria-hidden="true"></div>
+
+  <!-- ========= DRAWER ========= -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Detail Proyek">
+    <header>
+      <strong id="dTitle">Judul Proyek</strong>
+      <div class="arrows">
+        <button class="arrow" id="prevBtn" aria-label="Sebelumnya">◀</button>
+        <button class="arrow" id="nextBtn" aria-label="Berikutnya">▶</button>
+        <button class="btn ghost" id="closeBtn">Tutup</button>
+      </div>
+    </header>
+    <main>
+      <div class="thumb" style="margin-bottom:12px"><img id="dImg" alt="" loading="lazy"></div>
+      <p id="dSub" class="muted"></p>
+      <div id="dTags" class="tags"></div>
+      <section style="margin-top:12px">
+        <h3>Ringkasan</h3>
+        <p id="dDesc"></p>
+      </section>
+      <section style="margin-top:10px">
+        <h3>Peran & Stack</h3>
+        <p id="dRole"></p>
+      </section>
+      <div style="display:flex; gap:10px; margin-top:12px" id="dCtas"></div>
+    </main>
+  </aside>
+
+  <!-- ========= NAV ========= -->
+  <header>
+    <div class="wrap nav">
+      <div class="left">
+        <a class="brand" href="#/">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 6 6 1-4.5 4.4L18 22l-6-3.2L6 22l1.5-8.6L3 9l6-1 3-6z"/></svg>
+          <span>Social Club</span>
+        </a>
+        <nav class="menu">
+          <a class="dd" href="#">Running ▾</a>
+          <a class="dd" href="#">Application ▾</a>
+          <a class="dd" href="#">Pricing ▾</a>
+        </nav>
+      </div>
+      <div class="right">
+        <a class="btn ghost" href="#">Open App</a>
+        <div class="avatar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========= HERO/STRIP ========= -->
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="muted">🔴 Live Channels (5)</div>
+        <h1>Sabtu, Mei 2024</h1>
+      </div>
+      <div class="menu muted">
+        <a class="dd" href="#">Live channels ▾</a>
+        <a class="dd" href="#">Search ⌕</a>
+      </div>
+    </section>
+
+    <!-- ========= SLIDER ========= -->
+    <section class="hscroll">
+      <div class="scroller" id="scroller" aria-label="Geser kartu">
+        <div class="track" id="track">
+          <!-- DISCUSSION CARD -->
+          <article class="card discussion" data-id="hiphop" tabindex="0">
+            <div class="muted" style="display:flex;align-items:center;gap:8px">◌ DISCUSSION</div>
+            <div class="title">The Evolution<br/>of Hip‑Hop</div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <span class="pill">3.9m Followers</span>
+              <button class="pill" data-open="hiphop">Join →</button>
+            </div>
+          </article>
+
+          <!-- LIVE CARD (ORANGE) -->
+          <article class="card" data-id="djkelin" tabindex="0">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1513366884929-f0b3bedfb653?q=80&w=1200&auto=format&fit=crop" alt="DJ Kelin">
+              <span class="badge">🔴 LIVE</span>
+              <span class="badge" style="right:12px; left:auto">2.9m Followers</span>
+            </div>
+            <div class="meta">
+              <div>
+                <h3>DJ Kelin, lessons</h3>
+                <p>for aspiring DJs</p>
+              </div>
+              <button class="btn" data-open="djkelin">Join</button>
+            </div>
+          </article>
+
+          <!-- TICKETS CARD -->
+          <article class="card" data-id="concert" tabindex="0">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop" alt="Local Performance">
+              <span class="badge">🎟️ CONCERT TICKETS</span>
+              <span class="badge" style="right:12px; left:auto">1.6m Followers</span>
+            </div>
+            <div class="meta">
+              <div>
+                <h3>15 June<br/>Local Performance</h3>
+                <p>@ LOCATION</p>
+              </div>
+              <button class="btn" data-open="concert">Join</button>
+            </div>
+          </article>
+
+          <!-- EXTRA SAMPLE CARD -->
+          <article class="card" data-id="studio" tabindex="0">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop" alt="Studio Session">
+              <span class="badge">LIVE</span>
+            </div>
+            <div class="meta">
+              <div>
+                <h3>Studio Session</h3>
+                <p>mixing & mastering</p>
+              </div>
+              <button class="btn" data-open="studio">Join</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="y"></span> — Portofolio gaya aplikasi. Geser kartu, klik untuk detail.</footer>
+  </main>
+
+  <script>
+    // ===== CONTENT FOR DRAWER =====
+    const DETAIL = {
+      hiphop:{
+        title:'The Evolution of Hip‑Hop',
+        cover:'https://images.unsplash.com/photo-1511356722634-47a5ffea2d52?q=80&w=1200&auto=format&fit=crop',
+        subtitle:'Discussion / Groups & Forums',
+        desc:'Sesi komunitas membahas transformasi hip‑hop dari old school hingga era digital. Format: panel + Q&A.',
+        role:'Moderator, Notulen, Kurasi materi',
+        tags:['Community','Talk','Culture'],
+        links:[{label:'Bergabung', href:'#'}]
+      },
+      djkelin:{
+        title:'DJ Kelin, lessons',
+        cover:'https://images.unsplash.com/photo-1513366884929-f0b3bedfb653?q=80&w=1200&auto=format&fit=crop',
+        subtitle:'Live class for aspiring DJs',
+        desc:'Pembelajaran mixing dasar, beat‑matching, dan seleksi musik. Termasuk file latihan.',
+        role:'Instruktur, Materi, Mentoring',
+        tags:['Live','Music','Workshop'],
+        links:[{label:'Daftar', href:'#'}]
+      },
+      concert:{
+        title:'15 June Local Performance',
+        cover:'https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop',
+        subtitle:'Concert tickets',
+        desc:'Penampilan lokal dengan lineup talenta komunitas. Tiket terbatas, venue intimate.',
+        role:'Organizer, Visual, Ticketing',
+        tags:['Event','Ticket','Live'],
+        links:[{label:'Beli Tiket', href:'#'}]
+      },
+      studio:{
+        title:'Studio Session',
+        cover:'https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop',
+        subtitle:'mixing & mastering',
+        desc:'Proses produksi dari raw track ke final master. Tools: Ableton, analog chain.',
+        role:'Engineer, Producer',
+        tags:['Audio','Prod','Mix'],
+        links:[{label:'Lihat', href:'#'}]
+      }
+    };
+
+    // ===== DRAWER LOGIC =====
+    const overlay = document.getElementById('overlay');
+    const drawer = document.getElementById('drawer');
+    const dTitle = document.getElementById('dTitle');
+    const dImg = document.getElementById('dImg');
+    const dSub = document.getElementById('dSub');
+    const dDesc = document.getElementById('dDesc');
+    const dRole = document.getElementById('dRole');
+    const dTags = document.getElementById('dTags');
+    const dCtas = document.getElementById('dCtas');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const ids = Object.keys(DETAIL);
+
+    function openId(id){
+      const d = DETAIL[id]; if(!d) return;
+      dTitle.textContent = d.title;
+      dImg.src = d.cover; dImg.alt = d.title;
+      dSub.textContent = d.subtitle || '';
+      dDesc.textContent = d.desc || '';
+      dRole.textContent = d.role || '';
+      dTags.innerHTML = (d.tags||[]).map(t=>`<span class='tag'>${t}</span>`).join('');
+      dCtas.innerHTML = (d.links||[]).map(l=>`<a class='btn' target='_blank' rel='noopener' href='${l.href}'>${l.label}</a>`).join('');
+      drawer.dataset.index = ids.indexOf(id);
+      drawer.classList.add('open'); overlay.classList.add('show');
+      drawer.setAttribute('aria-hidden','false'); overlay.setAttribute('aria-hidden','false');
+    }
+    function closeDrawer(){
+      drawer.classList.remove('open'); overlay.classList.remove('show');
+      drawer.setAttribute('aria-hidden','true'); overlay.setAttribute('aria-hidden','true');
+    }
+    overlay.addEventListener('click', closeDrawer);
+    document.getElementById('closeBtn').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
+
+    document.getElementById('track').addEventListener('click', e=>{
+      const btn = e.target.closest('[data-open]'); if(btn) openId(btn.getAttribute('data-open'));
+      else{
+        const art = e.target.closest('article.card'); if(art) openId(art.dataset.id);
+      }
+    });
+
+    prevBtn.addEventListener('click', ()=>{
+      const i = Number(drawer.dataset.index||0); const j = (i-1+ids.length)%ids.length; openId(ids[j]);
+    });
+    nextBtn.addEventListener('click', ()=>{
+      const i = Number(drawer.dataset.index||0); const j = (i+1)%ids.length; openId(ids[j]);
+    });
+
+    // ===== THEME & YEAR =====
+    const root = document.documentElement;
+    const pref = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark');
+    if(pref==='light') root.classList.add('light');
+    document.addEventListener('keydown', e=>{ if(e.key==='t') {root.classList.toggle('light'); localStorage.setItem('theme', root.classList.contains('light')?'light':'dark');}});
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
